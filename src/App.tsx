@@ -14,9 +14,10 @@ import { TaskBoardPage } from "./features/projects/pages/TaskBoardPage";
 import { ProjectListPage } from "./features/organization/pages/ProjectListPage";
 import { OrganizationSettingsPage } from "./features/organization/pages/OrganizationSettingsPage";
 import { ProtectedRoute } from "./components/ui/ProtectedRoute";
-import { OrgRedirect } from "./components/OrgRedirect";
+import { OrgRedirect } from "./components/layouts/OrgRedirect";
 import { ToastContent } from "./components/ui/ToastContent";
 import { ProjectSettingsPage } from "./features/projects/pages/ProjectSettingsPage";
+import { BacklogPage } from "./features/projects/pages/BacklogPage";
 
 /**
  * Renders the login and registration routes within the browser router.
@@ -56,6 +57,7 @@ function App() {
                 <Route path="list" element={<TaskListPage />} />
                 <Route path="board" element={<TaskBoardPage />} />
                 <Route path="settings" element={<ProjectSettingsPage />} />
+                <Route path="backlog" element={<BacklogPage />} />
               </Route>
 
               {/* Organization management pages */}

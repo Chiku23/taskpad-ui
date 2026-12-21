@@ -8,7 +8,8 @@ export type ModalType =
   | "edit_project"
   | "create_task"
   | "add_org_member"
-  | "add_project_member";
+  | "add_project_member"
+  | "create_sprint";
 
 export type ModalCombo =
   | { activeModal: "create_organization"; modalData?: Organization | null }
@@ -16,7 +17,8 @@ export type ModalCombo =
   | { activeModal: "edit_project"; modalData?: Project | null }
   | { activeModal: "create_task"; modalData?: { projects: Project[]; isLoading: boolean } | null }
   | { activeModal: "add_org_member"; modalData: Organization }
-  | { activeModal: null; modalData: null };
+  | { activeModal: null; modalData: null }
+  | {activeModal: "create_sprint";};
 
 export interface ModalState {
   activeModal: ModalType | null;

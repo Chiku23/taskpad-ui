@@ -52,7 +52,7 @@ export const Dropdown = ({ id, trigger, children, dropdownClassName, triggerClas
 
       {isOpen && (
         <div
-          className={`absolute ${dropdownClassName}`}
+          className={dropdownClassName}
           onClick={closeDropdown} // Closes state globally when any interior selection is clicked
         >
           {children}

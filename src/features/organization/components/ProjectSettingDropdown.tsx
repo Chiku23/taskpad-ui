@@ -20,7 +20,7 @@ export const ProjectSettingDropdown = ({ id, project }: ProjectSettingDropdownPr
   return (
     <Dropdown
       id={id}
-      dropdownClassName="z-10 w-50 right-0 mt-1 border border-app-border rounded-sm bg-app-input-bg text-left"
+      dropdownClassName="absolute z-10 w-50 right-0 mt-1 border border-app-border rounded-sm bg-app-input-bg text-left"
       trigger={
         <div>
           <Icon name="ellipsis" size={16}/>

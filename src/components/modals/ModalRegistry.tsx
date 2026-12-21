@@ -7,6 +7,7 @@ import { CreateTaskModal } from "../../features/issues/components/CreateTaskModa
 import { AddOrgMemberModal } from "../../features/organization/components/AddOrgMemberModal";
 import { AddProjectMemberModal } from "../../features/organization/components/AddProjectMemberModal";
 import type { Organization } from "../../features/organization/types/organizationTypes";
+import { CreateSprintModal } from "../../features/sprints/components/CreateSprintModal";
 
 export const ModalRegistry = () => {
   const { activeModal, modalData, closeModal } = useModalStore();
@@ -66,6 +67,15 @@ export const ModalRegistry = () => {
             <AddProjectMemberModal onSuccess={closeModal} projectData={modalData} />
           ),
         };
+
+      case "create_sprint":
+        return {
+          title: `Create a new Sprint`,
+          className: "max-w-lg",
+          content: (
+            <CreateSprintModal onSuccess={closeModal}/>
+          )
+        }
 
       default:
         return null;

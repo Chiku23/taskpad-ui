@@ -14,10 +14,9 @@ export const SearchBar = ({className, placeholder}: SearchProps) => {
         setQuery(e.target.value);
     }
     return(
-        <div className="h-full relative flex flex-1 items-center">
+        <div className={`h-full relative flex items-center ${className}`}>
             <Icon name="search" className="absolute size-5 text-text-ghost left-2"/>
             <input 
-            className={className}
             type="text" 
             placeholder={placeholder}
             value={query}

@@ -109,7 +109,7 @@ const SelectProjectDropdown = ({
   return (
     <Dropdown
       id={id}
-      dropdownClassName="w-full"
+      dropdownClassName="absolute w-full"
       triggerClassName="w-full text-left cursor-pointer rounded-md outline-none"
       trigger={
         <div className="text-sm font-semibold border border-app-border bg-app-input-bg px-4 py-2 rounded-lg cursor-pointer w-full">
@@ -117,7 +117,7 @@ const SelectProjectDropdown = ({
         </div>
       }
     >
-      <div className="flex flex-col p-2 h-40 bg-app-input-bg border border-app-border rounded-lg overflow-y-auto">
+      <div className="flex flex-col p-2 max-h-40 bg-app-input-bg border border-app-border rounded-b-lg overflow-y-auto">
         {projects?.map((project) => (
           <button
             key={project.id}
