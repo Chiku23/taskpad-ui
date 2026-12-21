@@ -27,9 +27,13 @@ import {
     Columns3,
     StickyNotePlus,
     FilePen,
-    CalendarDays
-
-    ,type LucideProps} from "lucide-react";
+    CalendarDays,
+    ListFilter,
+    ChartBarBig
+    ,type LucideProps,
+    ChevronRight,
+    ChevronLeft,
+    } from "lucide-react";
 
 const icons = {
     user: User,
@@ -39,6 +43,8 @@ const icons = {
     loader: LoaderCircle,
     angleup: ChevronUp,
     angleDown: ChevronDown,
+    angleRight: ChevronRight,
+    angleLeft: ChevronLeft,
     plus: Plus,
     project: FolderKanban,
     organization: Building,
@@ -60,7 +66,9 @@ const icons = {
     globe: Globe,
     table: TableProperties,
     column: Columns3,
-    due: CalendarDays
+    due: CalendarDays,
+    chart: ChartBarBig,
+    filter: ListFilter
 }
 
 interface LucideIconProps extends Omit<LucideProps, 'name'> {

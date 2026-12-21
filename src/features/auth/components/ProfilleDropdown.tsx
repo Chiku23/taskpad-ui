@@ -24,7 +24,7 @@ export const ProfileDropdown = () => {
           <Icon name="user" className="size-5" />
         </div>
       }
-      dropdownClassName="w-84 mt-4 text-left border border-app-border rounded-sm right-0 bg-app-input-bg"
+      dropdownClassName="absolute w-84 mt-6 text-left border border-app-border rounded-sm right-0 bg-app-input-bg"
       triggerClassName="flex items-center justify-center"
     >
       <div className="flex items-center rounded-sm bg-black/50 m-2 p-2 gap-2 text-text-main">

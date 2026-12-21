@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import { SearchBar } from "../ui/SearchBar";
-import { CreateTaskButton } from "../../features/dashboard/components/CreateTaskButton";
+import { CreateTaskButton } from "../../features/issues/components/CreateTaskButton";
 import { ProfileDropdown } from "../../features/auth/components/ProfilleDropdown";
 import { Icon } from "../ui/Icon";
 
@@ -141,16 +141,7 @@ export const Topbar = ({ onToggleSidebar, isSidebarOpen }: TopbarProps) => {
         <button className="hover:opacity-80 transition-opacity cursor-pointer">
           <Icon name="notification" size={20}/>
         </button>
-        <button
-          onClick={() => {
-            if (currentOrgSlug) {
-              navigate(`/${currentOrgSlug}/organization/settings`);
-            }
-          }}
-          title="Organization Settings"
-          aria-label="Organization Settings"
-          className="hover:opacity-80 transition-opacity cursor-pointer"
-        >
+        <button>
           <Icon name="settings" size={20} />
         </button>
         {/* Profile Dropdown */}

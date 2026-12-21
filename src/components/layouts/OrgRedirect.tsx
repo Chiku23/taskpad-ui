@@ -1,13 +1,13 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
-import { ModalRegistry } from "./modals/ModalRegistry";
+import { ModalRegistry } from "../modals/ModalRegistry";
 
-import { useOrganizations } from "../features/organization/hooks/useOrganizations";
-import { useModalStore } from "../stores/useModalStore";
-import { useOrgStore } from "../stores/useOrgStore";
+import { useOrganizations } from "../../features/organization/hooks/useOrganizations";
+import { useModalStore } from "../../stores/useModalStore";
+import { useOrgStore } from "../../stores/useOrgStore";
 
-import { Icon } from "./ui/Icon";
+import { Icon } from "../ui/Icon";
 
 /**
  * Rendered at the root "/" route.
