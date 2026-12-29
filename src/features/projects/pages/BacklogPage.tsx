@@ -12,6 +12,7 @@ import { useActivateSprint } from "../../sprints/hooks/useActiveSprint";
 import { SprintIssuesDropdown } from "../../sprints/components/SprintIssuesDropdown";
 
 import { useGetProjects } from "../hooks/useGetProjects";
+import { useGetIssues } from "../../issues/hooks/useGetIssues";
 
 import { formatDate } from "../../../utils/formatDate";
 
@@ -45,6 +46,11 @@ export const BacklogPage = () => {
   const { projectsData, isLoading } = useGetProjects(orgSlug);
   const projects = projectsData?.data?.projects || [];
 
+  const { issuesData } = useGetIssues(projectSlug);
+
+  const backlogIssues =
+    issuesData?.data?.issues?.filter((issue) => issue.sprint_id === null) ?? [];
+
   const toggleSprint = (sprintId: number) => {
     setExpandedSprints((prev) => ({
       ...prev,
@@ -68,7 +74,11 @@ export const BacklogPage = () => {
       <h1 className="text-2xl font-semibold mb-5">Backlog</h1>
 
       <div className="flex flex-wrap items-center gap-4 w-full border-b pb-4 border-app-border">
-        <SearchBar inputClassName="w-full pl-10 py-2" placeholder="Search..." iconClassName="size-5 left-2"/>
+        <SearchBar
+          inputClassName="w-full pl-10 py-2"
+          placeholder="Search..."
+          iconClassName="size-5 left-2"
+        />
 
         <Button className="flex items-center gap-2 p-2 rounded-lg">
           <span className="hidden md:block text-sm">Quick filters</span>
@@ -196,14 +206,47 @@ export const BacklogPage = () => {
           )}
         </div>
 
-        {/*backlog task section */}
+        {/* Backlog task section */}
         <div className="my-5 flex flex-col border border-app-border rounded-lg overflow-hidden">
           <div className="p-3 bg-app-card border-b border-app-border">
-            <h3 className="font-medium">Backlog</h3>
+            <div className="flex items-center justify-between">
+              <h3 className="font-medium">Backlog</h3>
+              <span className="text-xs text-text-muted">
+                {backlogIssues.length} issues
+              </span>
+            </div>
           </div>
 
-          <div className="p-4 text-sm text-text-muted">
-            Tasks that are not assigned to a sprint will appear here.
+          <div className="divide-y divide-app-border">
+            {backlogIssues.length > 0 ? (
+              backlogIssues.map((issue) => (
+                <div
+                  key={issue.id}
+                  className="flex items-center justify-between gap-3 px-4 py-3 hover:bg-app-hover transition-colors"
+                >
+                  <div className="min-w-0">
+                    <p className="text-xs text-text-muted">{issue.code}</p>
+                    <p className="text-sm font-medium text-text-main truncate">
+                      {issue.title}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-3 shrink-0">
+                    <span className="text-xs text-text-muted capitalize">
+                      {issue.priority}
+                    </span>
+
+                    <span className="rounded-md bg-app-hover px-2 py-1 text-xs text-text-muted capitalize">
+                      {issue.status.replace("_", " ")}
+                    </span>
+                  </div>
+                </div>
+              ))
+            ) : (
+              <p className="p-5 text-center text-sm text-text-muted">
+                No issues in backlog.
+              </p>
+            )}
           </div>
 
           <div className="border-t border-app-border px-3 py-3">
