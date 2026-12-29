@@ -19,10 +19,10 @@ export const CreateTaskButton = ({slug}: CreateTaskButtonProps) => {
                 activeModal: "create_task",
                 modalData: {projects, isLoading}
             })}
-            className="flex items-center justify-center cursor-pointer h-full px-2 text-sm text-black rounded-md font-bold bg-app-button"
+            className="flex gap-1 font-semibold items-center justify-center cursor-pointer h-full py-2 pl-4 pr-2 text-sm text-black rounded-full bg-app-button"
         >
             New Task
-            <Icon name="plus" className="size-6"/>
+            <Icon name="plus" size={16}/>
         </Button>
     );
 };

@@ -2,11 +2,12 @@ import {useState, type ChangeEvent } from "react";
 import { Icon } from "./Icon";
 
 interface SearchProps {
-    className: string
-    placeholder: string
+    inputClassName: string;
+    iconClassName: string;
+    placeholder?: string;
 }
 
-export const SearchBar = ({className, placeholder}: SearchProps) => {
+export const SearchBar = ({inputClassName, iconClassName, placeholder}: SearchProps) => {
     const [query, setQuery] = useState<string>("");
 
     const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
@@ -14,21 +15,14 @@ export const SearchBar = ({className, placeholder}: SearchProps) => {
         setQuery(e.target.value);
     }
     return(
-        <div className={`h-full relative flex items-center ${className}`}>
-            <Icon name="search" className="absolute size-5 text-text-ghost left-2"/>
+        <div className={`h-full w-full relative flex items-center justify-center`}>
+            <Icon name="search" className={`absolute text-text-ghost ${iconClassName}`}/>
             <input 
             type="text" 
             placeholder={placeholder}
             value={query}
             onChange={handleInputChange}
-            style={{
-                border: "1px solid gray",
-                borderRadius: "5px",
-                outline: "none",
-                width: "100%",
-                height: "100%",
-                padding: "8px 30px"
-            }}/>
+            className={`border border-app-border rounded-full bg-app-input-bg outline-none focus:border-blue-500 transition-colors duration-200 ${inputClassName}`}/>
         </div>
     )
 }
