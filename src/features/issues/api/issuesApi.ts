@@ -5,7 +5,7 @@ export const createIssue = async({slug, issueData}: {slug: string, issueData: Is
     return await axiosInstance.post(`${BASE_URL}/project/${slug}/issues`, issueData);
 }
 
-export const getIssues = async(slug : string, params: IssueFilters) => {
+export const getIssues = async(slug : string, params?: IssueFilters) => {
     return await axiosInstance.get(`${BASE_URL}/project/${slug}/issues`, {
         params
     });

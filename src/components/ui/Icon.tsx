@@ -8,7 +8,6 @@ import {
     ChevronDown,
     Plus,
     FolderKanban,
-    Building,
     SidebarClose,
     SidebarOpen,
     BellIcon,
@@ -33,6 +32,13 @@ import {
     ,type LucideProps,
     ChevronRight,
     ChevronLeft,
+    Building2,
+    Zap,
+    ChevronsUp,
+    ChevronsDown,
+    Equal,
+    Tag,
+    Calendar
     } from "lucide-react";
 
 const icons = {
@@ -47,7 +53,7 @@ const icons = {
     angleLeft: ChevronLeft,
     plus: Plus,
     project: FolderKanban,
-    organization: Building,
+    organization: Building2,
     sidebarOpen: SidebarOpen,
     sidebarClose: SidebarClose,
     notification: BellIcon,
@@ -68,7 +74,15 @@ const icons = {
     column: Columns3,
     due: CalendarDays,
     chart: ChartBarBig,
-    filter: ListFilter
+    filter: ListFilter,
+    zap: Zap,
+    highest: ChevronsUp,
+    lowest: ChevronsDown,
+    high: ChevronUp,
+    low: ChevronDown,
+    equal: Equal,
+    tag: Tag,
+    calender: Calendar
 }
 
 interface LucideIconProps extends Omit<LucideProps, 'name'> {

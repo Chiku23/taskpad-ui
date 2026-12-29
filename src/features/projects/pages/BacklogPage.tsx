@@ -41,7 +41,6 @@ export const BacklogPage = () => {
 
   const { sprintsData } = useGetSprints(projectSlug);
   const currentSprints = sprintsData?.data?.sprints || [];
-  console.log(currentSprints);
 
   const { projectsData, isLoading } = useGetProjects(orgSlug);
   const projects = projectsData?.data?.projects || [];
@@ -69,7 +68,7 @@ export const BacklogPage = () => {
       <h1 className="text-2xl font-semibold mb-5">Backlog</h1>
 
       <div className="flex flex-wrap items-center gap-4 w-full border-b pb-4 border-app-border">
-        <SearchBar className="w-full sm:w-90" placeholder="Search..." />
+        <SearchBar inputClassName="w-full pl-10 py-2" placeholder="Search..." iconClassName="size-5 left-2"/>
 
         <Button className="flex items-center gap-2 p-2 rounded-lg">
           <span className="hidden md:block text-sm">Quick filters</span>

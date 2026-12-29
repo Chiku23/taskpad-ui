@@ -1,18 +1,15 @@
 import React, { useEffect, useId } from "react";
-import { Icon } from "../ui/Icon";
 
 interface ModalShellProps {
-  title: string;
   onClose: () => void;
   children: React.ReactNode;
   modalShellClassName?: string;
 }
 
 export const ModalShell = ({
-  title,
   onClose,
   children,
-  modalShellClassName = "w-full max-w-md",
+  modalShellClassName,
 }: ModalShellProps) => {
   const titleId = useId();
 
@@ -40,26 +37,11 @@ export const ModalShell = ({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className={`w-full bg-app-card border border-app-border rounded-lg shadow-2xl overflow-hidden flex flex-col max-h-[90vh] ${modalShellClassName}`}
+        className={`w-full bg-app-card border border-app-border rounded-sm shadow-2xl flex flex-col ${modalShellClassName}`}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Modal Header */}
-        <div className="p-4 border-b border-app-border flex items-center justify-between bg-app-background shrink-0">
-          <h2 id={titleId} className="text-base font-bold text-text-main">
-            {title}
-          </h2>
-          <button
-            type="button"
-            onClick={onClose}
-            className="p-1 rounded-lg hover:bg-app-item-hover text-text-ghost hover:text-text-muted cursor-pointer transition-colors"
-            aria-label="Close modal"
-          >
-            <Icon name="close" className="size-5" />
-          </button>
-        </div>
-
         {/* Modal Body */}
-        <div className="p-4 overflow-y-auto">{children}</div>
+        <div className="p-4 overflow-visible">{children}</div>
       </div>
     </div>
   );
